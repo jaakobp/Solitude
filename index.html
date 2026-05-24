@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BFM | SOLITUDE</title>
+    <style>
+        /* 1. GENERAL DESIGN & FONT */
+        html {
+            overflow: hidden; 
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Georgia', serif; 
+            scroll-behavior: smooth;
+            overflow-y: auto; 
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        p, .instruction {
+            text-transform: lowercase;
+        }
+
+        /* 2. INTRO (THE DOOR) */
+        #intro {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            background-color: #000000;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        #intro-door {
+            max-height: 70vh;
+            max-width: 85vw;
+            width: auto;
+            display: block;
+            border-radius: 20px;
+            cursor: pointer;
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent), linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent), linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+            -webkit-mask-composite: source-in;
+            mask-composite: intersect;
+            box-shadow: 0 0 50px 30px #000000;
+            transition: transform 0.3s ease;
+        }
+
+        #intro-door:hover { transform: scale(1.01); }
+
+        .instruction {
+            margin-top: 35px;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            font-style: italic;
+            color: #ffffff;
+            pointer-events: none;
+        }
+
+        /* 3. STORY CONTAINER */
+        #story-container {
+            display: none;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        /* PEATÜKKIDE STIIL */
+        .chapter {
+            height: 100vh;
+            display: flex;
+            flex-direction: row; 
+            align-items: center;
+            justify-content: flex-start;
+            padding-left: 10%;
+            padding-right: 5%;
+            box-sizing: border-box;
+            gap: 60px;
+        }
+
+        /* PILDI STIIL - ILMA RAAMIDETA */
+        .story-image {
+            max-height: 80vh;
+            object-fit: contain;
+            width: auto;
+            height: auto;
+            border: none; /* Eemaldatud raam */
+            padding: 0;   /* Eemaldatud padding */
+            background: none; /* Eemaldatud taust */
+            box-shadow: none; /* Eemaldatud vari */
+        }
+
+        /* LAIUSED SINU KOODI JÄRGI */
+        .img-horizontal {
+            max-width: 35vw; 
+        }
+
+        .img-portrait {
+            max-width: 45vw; 
+        }
+
+        .story-content-wrapper {
+            max-width: 450px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .story-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .audio-btn {
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+            font-family: 'Georgia', serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            padding: 8px 15px;
+            margin-top: 20px;
+            cursor: pointer;
+            text-transform: lowercase;
+            transition: all 0.3s ease;
+            opacity: 0.7;
+        }
+
+        .audio-btn:hover {
+            opacity: 1;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #ffffff;
+        }
+
+        h2 {
+            font-weight: normal;
+            letter-spacing: 5px;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro">
+        <img id="intro-door" src="image.png" alt="door" onclick="startStory()">
+        <div class="instruction">open the door to begin</div>
+    </div>
+
+    <div id="story-container">
+        
+        <section class="chapter">
+            <img src="image2.png" class="story-image img-horizontal">
+            <div class="story-content-wrapper">
+                <h2>CHAPTER I: THE ILLUSION OF FOREVER</h2>
+                <div class="story-text">
+                    <p>their world was born from colors sprayed on concrete, the exact spot where they first met. mark and nina moved through the shadows of the city as if the night belonged to only them. they wanted nothing more than to stay lost in the noise, believing that the grey of the outside world could never reach them. it all felt eternal. mark took that life for granted, never realizing that the colors didn’t belong to the streets, but to the person standing next to him.</p>
+                </div>
+                <audio id="audio-1" src="chap1.mp3"></audio>
+                <button class="audio-btn" onclick="toggleAudio('audio-1', this)">listen to atmosphere</button>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <img src="image3.png" class="story-image img-horizontal">
+            <div class="story-content-wrapper">
+                <h2>CHAPTER II: GOODBYE</h2>
+                <div class="story-text">
+                    <p>farewell. the time had come to say goodbye. as the bus pulled away, nina began to dissolve into a fading echo of a memory mark was desperate to forget. it didn't just carry her away, it took the world’s color with it, leaving behind a pale and empty world.</p>
+                </div>
+                <audio id="audio-2" src="vihm.mp3"></audio>
+                <button class="audio-btn" onclick="toggleAudio('audio-2', this)">listen to atmosphere</button>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <img src="image4.png" class="story-image img-portrait">
+            <div class="story-content-wrapper">
+                <h2>CHAPTER III: FACING THE FLAME</h2>
+                <div class="story-text">
+                    <p>haunted by the very silence he tried to create, mark followed the light through a now colorless world. it led to the ruins of a forgotten time. standing before him was a mysterious woman, holding a flame so bright it lit up the ruins. he stood before the flame that didn't offer warmth, but a brutal truth. to move on, he had to face the flame, only to realize that the light wasn't showing him the way back to her, but the way forward, alone.</p>
+                </div>
+                <audio id="audio-3" src="loss.mp3"></audio>
+                <button class="audio-btn" onclick="toggleAudio('audio-3', this)">listen to atmosphere</button>
+            </div>
+        </section>
+
+        <section class="chapter">
+            <img src="image5.png" class="story-image img-horizontal">
+            <div class="story-content-wrapper">
+                <h2>CHAPTER IV:THE STORM OF ACCEPTANCE</h2>
+                <div class="story-text">
+                    <p>as mark turned his back on the past, the dark sky finally broke, bleeding the same orange that had vanished with the bus. he realized then that the color hadn't left the world with her, it was waiting for him to find it on his own. as the storm roared, he had finally found the strength to be alone. the story ends here.</p>
+                </div>
+                <audio id="audio-4" src="torm.mp3"></audio>
+                <button class="audio-btn" onclick="toggleAudio('audio-4', this)">listen to atmosphere</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        function startStory() {
+            const intro = document.getElementById('intro');
+            const story = document.getElementById('story-container');
+            intro.style.opacity = '0';
+            setTimeout(() => {
+                intro.style.display = 'none';
+                story.style.display = 'block';
+                document.body.style.overflowY = 'auto'; 
+                setTimeout(() => {
+                    story.style.opacity = '1';
+                }, 100);
+            }, 1500);
+        }
+
+        function toggleAudio(audioId, btn) {
+            const audio = document.getElementById(audioId);
+            
+            document.querySelectorAll('audio').forEach(el => {
+                if (el !== audio) {
+                    el.pause();
+                    const otherBtn = el.parentElement.querySelector('.audio-btn');
+                    if(otherBtn) otherBtn.innerText = "listen to atmosphere";
+                }
+            });
+
+            if (audio.paused) {
+                audio.play();
+                btn.innerText = "pause atmosphere";
+            } else {
+                audio.pause();
+                btn.innerText = "listen to atmosphere";
+            }
+
+            audio.onended = function() {
+                btn.innerText = "listen to atmosphere";
+            };
+        }
+    </script>
+
+</body>
+</html>
